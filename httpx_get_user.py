@@ -1,7 +1,7 @@
 import httpx
 
-from httpx_authentication import login_payload, login_response, login_response_data
-from tools.faker import get_random_email
+
+from tools.fakers import get_random_email
 
 create_user_payload = {
   "email": get_random_email(),
