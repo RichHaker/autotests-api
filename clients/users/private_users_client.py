@@ -90,3 +90,4 @@ def get_private_users_client(user: AuthenticationUserDict) -> PrivateUsersClient
     :return: Готовый к использованию PrivateUsersClient.
     """
     return PrivateUsersClient(client=get_private_http_client(user))
+
