@@ -1,39 +1,19 @@
 from httpx import Response
-from typing import TypedDict
 
 from clients.api_client import APIClient
 from clients.public_http_builder import get_public_http_client  # Импортируем builderg
+from clients.users.users_schema import CreateUserRequestSchema, CreateUserResponseSchema
 
-
-
-class User(TypedDict):
-    id: str
-    email: str
-    lastName: str
-    firstName: str
-    middleName: str
-
-class CreateUserRequestDict(TypedDict):
-    user: User
-
-
-class CreateUserResponseDict(TypedDict):
-    """Структура запроса на создание пользователя."""
-    email: str
-    password: str
-    lastName: str
-    firstName: str
-    middleName: str
 
 
 class PublicUsersClient(APIClient):
     """Клиент для публичных методов API пользователей."""
-    def create_user_api(self, request: CreateUserRequestDict) -> Response:
-        return self.post("/api/v1/users", json=request)
+    def create_user_api(self, request: CreateUserRequestSchema) -> Response:
+        return self.post("/api/v1/users", json=request.model_dump(by_alias=True))
 
-    def create_user(self, request: CreateUserRequestDict) -> CreateUserResponseDict:
+    def create_user(self, request: CreateUserRequestSchema) -> CreateUserResponseSchema:
         response = self.create_user_api(request)
-        return response.json()
+        return CreateUserResponseSchema.model_validate_json(response.text)
 
 
 # Добавляем builder для PublicUsersClient
